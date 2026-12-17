@@ -1,0 +1,27 @@
+Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz Linux x86_64 3.12.16
+command python -B -u recheck_trace.py
+Stored primary row totals and last node. No numerical evaluation in this command.
+PASS both complete generated Lean sources equal archived bytes
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean checking Result
+Lean checking Entry
+'lowerRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checking Core
+'SK.integrated_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.residual_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.trap_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.moving_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.balance_from_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checking Main
+'SK.file_check' does not depend on any axioms
+'SK.admissible_check' depends on axioms: [propext]
+'SK.row_check' depends on axioms: [propext]
+'SK.lower_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.upper_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.checked_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS fresh Lean run including kernel equalities and conditional theorem
+wall 107.6224 s | user 105.4158 s | system 6.2841 s | max RSS 3005844 KiB | exit 0

@@ -1,0 +1,65 @@
+Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz Linux x86_64 3.12.16
+command python -B -u tests.py --full
+python-flint 0.9.0
+REPLICA SYMMETRIC control
+0.79788456080286535587 < sqrt(2/pi) < 0.79788456080286535589
+0.76884184 < constant-height value at 4/5 < 0.76884185
+PASS CDF, exponential and sign controls
+PASS constant radicands including zero
+PASS 128 nonconstant exact-square integrals
+REJECT repeated coordinate lower ValueError
+REJECT repeated coordinate audit_lower ArithmeticError
+REJECT outside range lower ValueError
+REJECT outside range audit_lower ArithmeticError
+REJECT wrong start lower ValueError
+REJECT wrong start audit_lower ArithmeticError
+REJECT decrease in time lower ValueError
+REJECT decrease in time audit_lower ArithmeticError
+REJECT malformed lower ValueError
+REJECT malformed audit_lower ArithmeticError
+lower exact 0 
+lower x 10^12 floored 0
+REJECT feasible atoms-only net, inadequate integral lower ValueError
+audit lower 0
+REJECT feasible atoms-only net, inadequate integral audit_lower ArithmeticError
+REJECT negative upper ArithmeticError
+REJECT negative audit_upper ValueError
+REJECT decreasing gamma upper ArithmeticError
+REJECT decreasing gamma audit_upper ValueError
+REJECT oversized upper ArithmeticError
+REJECT oversized audit_upper ValueError
+REJECT truncated upper ArithmeticError
+REJECT truncated audit_upper ValueError
+REJECT wrong upper bound run ArithmeticError
+REJECT reversed interval run ArithmeticError
+analytic lower integral 286727816847 286727816848 (outward x 10^12)
+nonzero control, lower grid 16 16
+lower exact 118606033411463036539859242317148422095214222836/415692193816530550446587121961409368066273260915 
+lower x 10^12 floored 285321772156
+audit lower 1341912679724413083866840399504418613366454309269/4703020306143701948538785423435311472574619162861
+nonzero control, lower grid 40 40
+lower exact 119041149997323109921011583418640022386440059543/415692193816530550446587121961409368066273260915 
+lower x 10^12 floored 286368499981
+audit lower 1346806391434004633779804181279251297183747358308/4703020306143701948538785423435311472574619162861
+nonzero control, lower grid 100 100
+row 60 running lower x 10^12 179013316558
+lower exact 119152580152866810340520877138732562531057835656/415692193816530550446587121961409368066273260915 
+lower x 10^12 floored 286636559274
+audit row 60 running x 10^12 179013564936
+audit lower 1348059895177132212441698247831953234173292807362/4703020306143701948538785423435311472574619162861
+PASS lower pipelines, analytic integral and refinement
+constant-height exact formula 768841848670 768841848671 (outward x 10^12)
+integer upper 768841848743741304118680134109/1000000000000000000000000000000 
+upper x 10^12 ceiling 768841848744
+upper exact 7688418487429417007556407243/10000000000000000000000000000 
+upper ball [0.76884184874294170075564072430000000000000000000 +/- 1.36e-48]
+PASS eight-step control constant height
+two-height enclosure, outward x 10^17 76786339478252258 76786339478252277
+two-height direct bound 767863394782 767863394783 (outward x 10^12)
+integer upper 191965848717188176585297927689/250000000000000000000000000000 
+upper x 10^12 ceiling 767863394869
+upper exact 7678633948678181520775915089/10000000000000000000000000000 
+upper ball [0.76786339486781815207759150890000000000000000000 +/- 1.30e-48]
+PASS eight-step control unequal heights
+PASS all controls
+wall 215.2384 s | user 192.4310 s | system 2.4250 s | max RSS 37876 KiB | exit 0

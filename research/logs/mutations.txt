@@ -1,0 +1,34 @@
+Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz Linux x86_64 3.12.16
+command python -B -u mutations.py --lean
+REJECT commented original, active numerator +1 in lowerExact (whole-file check)
+Lean checking Result
+Entry.lean:2:145: error: Tactic `rfl` failed: The left-hand side
+  SK.lowerExact
+is not definitionally equal to the right-hand side
+  63448479173191055418449133647317203361695403882 / 83138438763306110089317424392281873613254652183
+
+⊢ SK.lowerExact = 63448479173191055418449133647317203361695403882 / 83138438763306110089317424392281873613254652183
+'lowerRun' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'upperRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REJECT active numerator +1 in lowerExact (Lean equality)
+REJECT commented original, active numerator +1 in upperExact (whole-file check)
+Lean checking Result
+Entry.lean:3:223: error: Tactic `rfl` failed: The left-hand side
+  SK.upperExact
+is not definitionally equal to the right-hand side
+  13981713780783500467480363716717740729526458874523739992377538883123274889639394120473 /
+    18320654142618942565823496133734390919318537318623608832000000000000000000000000000000
+
+⊢ SK.upperExact =
+    13981713780783500467480363716717740729526458874523739992377538883123274889639394120473 /
+      18320654142618942565823496133734390919318537318623608832000000000000000000000000000000
+'lowerRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperRun' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+REJECT active numerator +1 in upperExact (Lean equality)
+PASS changed trial is admissible
+integer upper 111857586255945014488216354078281573352857152289877893790664431639946653913648683217773/146565233140951540526587969069875127354548298548988870656000000000000000000000000000000 
+upper x 10^12 ceiling 763193179302
+REJECT admissible changed trial in primary checker
+wall 205.2909 s | user 182.5067 s | system 6.5659 s | max RSS 1934832 KiB | exit 0

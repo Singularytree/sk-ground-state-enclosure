@@ -1,0 +1,17 @@
+Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz Linux x86_64 3.12.16
+command python -B -u trace_attacks.py
+Lean checking Result
+Lean checking Core
+'SK.integrated_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.residual_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.trap_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.moving_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.balance_from_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+rejected at file_check 14:55: error: Tactic `decide` proved that the proposition
+rejected at row_check 33:73: error: Tactic `decide` proved that the proposition
+rejected at upper_arithmetic 52:76: error: unsolved goals
+PASS rejected one-unit changes to a64 input, first row and final node
+wall 53.1531 s | user 59.5988 s | system 5.7394 s | max RSS 2782928 KiB | exit 0

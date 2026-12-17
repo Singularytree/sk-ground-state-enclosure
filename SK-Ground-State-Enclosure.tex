@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{123642}\definecolor{ocean}{HTML}{006957}
+\hypersetup{pdftitle={A two-sided enclosure of the Sherrington--Kirkpatrick ground-state energy},pdfauthor={Singularitree}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} SINGULARITREE \quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{ocean} v1.0.0 \quad 17 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily SK ground-state energy \quad / \quad Computational proof}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\mathcal P}\newcommand{\dd}{\,d}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{ocean}#1}\enspace}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\begin{document}
+{\color{ocean}\sffamily\bfseries RESEARCH NOTE \quad / \quad DISORDERED SYSTEMS}\par
+\vspace{2mm}
+{\fontsize{24}{28}\selectfont\color{ink}\bfseries A two-sided enclosure of the\\ Sherrington--Kirkpatrick\\ ground-state energy\par}
+\vspace{1mm}
+{\large Singularitree}\hfill{\small Preprint for independent review}\par
+\medskip
+\textbf{Abstract.} A family of probability laws on $[0,1]$ produces a lower bound for the zero-temperature Parisi variational problem. We use its second moment as time and bound the resulting integral by integer polynomial arithmetic. A 64-interval trial and a complex-strip estimate for the Gaussian trapezoidal rule give the upper bound. The two certificates enclose the limiting energy per spin in an interval of width $1.5\cdot10^{-7}$. The lower bound has two proofs, one by convex conjugation and one by a martingale representation.
+
+\sect{Statement and normalization}
+Let $g_{ij}$ for $i<j$ be independent standard real Gaussians and put
+\[
+ P_*=\lim_{N\to\infty}\frac1N\max_{\sigma\in\{-1,1\}^N}
+       \frac1{\sqrt N}\sum_{i<j}g_{ij}\sigma_i\sigma_j .
+\]
+\begin{theorem}\label{thm}
+In this maximization convention, almost surely,
+\[
+ \color{ocean}\boxed{\quad 0.76316659 < P_* < 0.76316674.\quad}
+\]
+\end{theorem}
+All finite decimals used for bounds denote rationals. The two calculations below use the accompanying integer files. The theorem implies $P_*<0.764$ and meets the stronger width target in \cite{target}. It does not specify the exact real number.
+
+\sub{External input.} We use Auffinger--Chen \cite[Theorem 1 and the construction before (5)]{ac}. With zero field and the sole nonzero ordered-tensor coefficient $c_2=1/\sqrt2$, $\sum_{p\ge2}2^pc_p^2=2$ and $\xi(t)=t^2/2$. Combining the two ordered coefficients for each unordered pair gives our law. The extra diagonal term is a spin-independent $N(0,1/2)$ variable. Divided by $N$ it tends to zero almost surely by Chebyshev and Borel--Cantelli, since the probability of exceeding $\delta>0$ in absolute value after scaling is at most $1/(2N^2\delta^2)$. The ordered model can be coupled to the given array by adding independent antisymmetric and diagonal Gaussians.
+
+Their formula and $L^1$ continuity give $P_*=\inf_\gamma\pa(\gamma)$, where it suffices to take finite nonnegative nondecreasing right-continuous steps on $[0,1)$. Indeed truncate any admissible integrable function and approximate the bounded monotone truncation by lower mesh steps. For independent $Z\sim N(0,1)$, on a step $[t,b)$ of height $c$ set
+\begin{equation}\label{pde}
+ u(1,x)=|x|,\quad u(t,x)=c^{-1}\log\E e^{c u(b,x+\sqrt{b-t}Z)},\quad
+ \pa(\gamma)=u(0,0)-\tfrac12\int_0^1t\gamma(t)\dd t .
+\end{equation}
+At $c=0$ use the expectation of the continuation. Thus $2u_t=-u_{xx}-\gamma u_x^2$ inside each step by the heat equation.
+\newpage
+
+\sect{A lower bound for all nonnegative step trials}
+Consider a $C^1$ piecewise polynomial $G(s,z)$ on a finite rectangular grid in $[0,S]\times[0,L]$ with $S,L>0$. Let $X$ be $C^1$ and piecewise polynomial with $X(0)=0$, $X(L)=1$ and $D=X'>0$. Require
+\[
+ G(0,z)=0,\qquad G(S,z)=1,\qquad G_s\ge0,\qquad p=-G_z\ge0 .
+\]
+Define $\mu_s$ on $[0,1]$ with atoms $1-G(s,0)$ at zero and $G(s,L)$ at one, and interior mass $p(s,z)\dd z$ at $m=X(z)$. This is a probability law since the interior mass is $G(s,0)-G(s,L)$. Set
+\[
+ F(s,z)=2\int_z^L G_s(s,v)D(v)\dd v,\quad
+ q(s)=\int m^2\dd\mu_s,\qquad Q(s)=q'(s).
+\]
+For $\psi\in C^1[0,1]$, including both atoms in the integration by parts gives
+\begin{align}
+ \int\psi\dd\mu_s
+ &= (1-G(s,0))\psi(0)+G(s,L)\psi(1)-\int_0^L\psi(X)G_z\dd z \notag\\
+ &=\psi(0)+\int_0^L\psi'(X)GD\dd z.\label{atoms}
+\end{align}
+Taking $\psi(m)=m^2$ yields $q=2\int_0^L XGD\dd z$. Differentiation under this integral is allowed by continuity on the compact rectangle. Fubini gives $Q=2\int_0^L XG_sD\dd z=\int_0^L FD\dd z$. Assume $Q>0$ throughout. Then $q(0)=0$, $q(S)=1$, and $q$ is a $C^1$ change of variable.
+
+\begin{lemma}\label{dual}
+For every such pair $(G,X)$ and every finite nonnegative step function $\gamma$, even without monotonicity,
+\[
+ \pa(\gamma)\ge \mathcal L:=\int_0^S\int_0^L\sqrt{QFpD}\dd z\dd s.
+\]
+In particular $P_*\ge\mathcal L$ by restriction to the admissible steps in Section~1.
+\end{lemma}
+\textit{Proof.} Fix the trial. First we verify the spatial regularity used below. On a step of remaining length $b-t>0$ let $f=u(b,\cdot)$. The transform in \eqref{pde} preserves evenness and the unit Lipschitz bound by translation, order and invariance under additive constants. Jensen and induction give $u(t,x)\ge |x|$. For smooth $f$, under the law of $Y=x+\sqrt{b-t}Z$ tilted by $e^{cf(Y)}$,
+\[
+ u_x=\E_c f'(Y),\qquad u_{xx}=\E_c f''(Y)+c\,\operatorname{Var}_c(f'(Y)).
+\]
+When $f=|\cdot|$, splitting at zero gives the same formula with $f'=\operatorname{sign}$ and the first curvature term equal to $2\phi(x/\sqrt{b-t})/(\sqrt{b-t}\,\E e^{c|Y|})$, where $\phi$ is the standard normal density. This includes $c=0$. Hence $u_{xx}>0$ for every $t<1$. At each earlier step the terminal derivatives are bounded through order two by induction, using $|f'|\le1$ and the displayed variance bound.
+\newpage
+
+\sub{Joins and minimizers.} At positive heat times Gaussian convolution is smooth by domination of derivatives of the kernel against an exponential of at most linear growth. At each join below one, the limits of the first two spatial derivatives from the earlier side are those of the smooth continuation, by the tilted formulas and dominated convergence. On compact $x$-sets one can dominate all integrands by a constant times $\exp(c|Z|)$ and use continuity. From the later side there is still positive heat time. Thus the spatial derivatives match. Time derivatives need only have one-sided limits, supplied by the PDE with the respective heights.
+
+Strict convexity, evenness, $u\ge|x|$ and the Lipschitz bound imply that $u_x$ ranges over $(-1,1)$, since a limiting slope below one on the right would contradict $u\ge|x|$. Define for $|v|<1$
+\[
+ H(t,v)=\min_x\{u(t,x)-vx\},\qquad
+ K(t,v)=u_{xx}(t,x(t,v)),
+\]
+where $u_x(t,x(t,v))=v$ determines the unique minimizer. For $|v|\le\lambda<1$, $(1-\lambda)|x(t,v)|\le u(t,0)$ by comparison with $x=0$. Thus on compact time intervals before one the minimizers stay in a compact set. Uniqueness gives their continuity, also at joins. There $K$ stays bounded above and away from zero. Implicit differentiation on the open steps gives
+\[
+ H_v=-x(t,v),\qquad H_{vv}=-1/K,\qquad
+ 2H_t=-K-\gamma(t)v^2,\qquad H_v(t,0)=0 .
+\]
+The mixed derivatives needed on compact subintervals inside a step exist by smoothness and $K>0$.
+
+\sub{Differentiating a moving law.} Write $J(s)=\int\psi(s,m)\dd\mu_s$ with $\psi(s,m)=H(q(s),\lambda m)$, $0<\lambda<1$. Away from step joins, differentiate \eqref{atoms} on a small closed time neighborhood. The terms involving $\psi_{sm},\psi_m,G_s,G,D$ are continuous and bounded there, so their integrals differentiate by domination. Reapply \eqref{atoms} to $\psi_s$ to obtain
+\begin{align}
+ J'(s)&=\int\psi_s\dd\mu_s+\int_0^L\psi_m(s,X)G_sD\dd z \notag\\
+ &=\int\psi_s\dd\mu_s+\tfrac12\int_0^L\psi_{mm}(s,X)FD\dd z.\label{moving}
+\end{align}
+Indeed $F_z=-2G_sD$, and the boundary product vanishes at $L$ by $F(s,L)=0$ and at zero by $\psi_m(s,0)=0$. This computation accounts for derivatives of both atomic weights. Substitution gives
+\begin{equation}\label{bal}
+ -2J'=Q\int K(q,\lambda m)\dd\mu_s+\lambda^2 Q\gamma(q)q+
+ \lambda^2\int_0^L\frac{FD}{K(q,\lambda X)}\dd z.
+\end{equation}
+On any truncated interval $[0,s_0]$ with $s_0<S$, $J$ is continuous by \eqref{atoms}. The right side in \eqref{bal} is bounded with one-sided limits by the compactness just proved. Integrate on each open piece, pass to its endpoints, and sum. There are finitely many joins and continuity cancels all internal endpoint values.
+\newpage
+
+\sub{The two limits.} In the first integral of \eqref{bal} omit the nonnegative terms of the atoms. The remaining pointwise inequality is
+\[
+ Qp K(q,\lambda X)+\frac{\lambda^2FD}{K(q,\lambda X)}
+ \ \ge\ 2\lambda\sqrt{QFpD}.
+\]
+It holds also where $p=0$ or $F=0$, since the only divisor is $K>0$. With $J(0)=H(0,0)=u(0,0)$ and $t=q(s)$ we get
+\[
+ u(0,0)-J(s_0)\ \ge\
+ \frac{\lambda^2}{2}\int_0^{q(s_0)}t\gamma(t)\dd t+
+ \lambda\int_0^{s_0}\!\int_0^L\sqrt{QFpD}\dd z\dd s .
+\]
+Uniformly for $|v|\le\lambda$, $0\le H(t,v)\le u(t,0)$ by $u\ge |x|$ and the competitor $x=0$. On the last step of height $c>0$,
+\[
+ u(t,0)=c^{-1}\log\E\exp(c\sqrt{1-t}|Z|)\longrightarrow0
+\]
+by domination by $\exp(c|Z|)$, integrable by completing the square. For $c=0$ the expression is $\sqrt{1-t}\,\E|Z|$. As $\mu_s$ is a probability measure this proves $J(S-)=0$, including any atom at one. First let $s_0\uparrow S$ at fixed $\lambda$ by monotone convergence of the two nonnegative integrals. This gives
+\[
+ \pa(\gamma)+(1-\lambda^2)\tfrac12\int_0^1t\gamma(t)\dd t\ge\lambda\mathcal L.
+\]
+Only now let $\lambda\uparrow1$ at fixed $\gamma$. The penalty integral is finite for that trial. This proves the lemma without interchanging an infimum and a limit. \hfill$\square$
+
+\sub{Scope of the stronger statement.} Let $\mathcal A$ be the set of all finite nonnegative steps and $\mathcal U_d$ the subset of nondecreasing ones. The actual conclusion is
+\[
+ \mathcal L\ \le\ \inf_{\gamma\in\mathcal A}\pa(\gamma)
+ \ \le\ \inf_{\gamma\in\mathcal U_d}\pa(\gamma)=P_* .
+\]
+The argument makes no assertion of equality between the two infima. No common height bound across trials, optimizer regularity or full-support hypothesis is required. Monotonicity is used separately in the upper trial's strip estimate.
+
+\sub{Why check this twice?} The two numerical programs below evaluate the same functional $\mathcal L$. Agreement alone cannot detect an incorrect passage from that integral to the spin-glass limit. The following proof obtains $P_*\ge\mathcal L$ by constructing feasible martingales. It avoids the conjugate, the inverse curvature and the clipping limit. The direct argument below also works for nonmonotone steps.
+\newpage
+
+\sect{A second proof using a martingale}
+\sub{A finite-step argument.} Let $W$ be Brownian with respect to a filtration, and $M$ a martingale for the same filtration with $|M_1|\le1$ and $\E M_t^2=t$ for every $t$. We first show directly that for every finite nonnegative step $\gamma$,
+\begin{equation}\label{pair}
+                  \pa(\gamma)\ge \E[M_1W_1].
+\end{equation}
+This direction needs no inversion theorem. Fix $\gamma$. Refine its partition into intervals $[s_j,s_{j+1}]$ of lengths $\delta_j>0$, with heights $c_j$. Splitting a constant step leaves the recursion unchanged by the Gaussian convolution rule, also at height zero. Write $Y_0=0$ and
+\[
+  Y_{j+1}=Y_j+(W_{s_{j+1}}-W_{s_j})+c_j\delta_j M_{s_j}.
+\]
+Condition on the filtration at $s_j$. Both $Y_j$ and $m=M_{s_j}$ are known. With $c=c_j$, $\delta=\delta_j$, $f=u(s_{j+1},\cdot)$ and the independent increment $Z\sim N(0,\delta)$, for $c>0$ the Gaussian density ratio gives
+\[
+ \E e^{cf(Y_j+Z)} =
+ \E\exp\!\left(cf(Y_j+Z+c\delta m)-cm Z-c^2\delta m^2/2\right).
+\]
+Here the expectation is conditional. Use $\log \E e^V\ge \E V$ and divide by $c$. At $c=0$ the same inequality is an equality by the expectation rule. We obtain
+\[
+ u(s_j,Y_j)\ge \E[u(s_{j+1},Y_{j+1})\mid\mathcal F_{s_j}]
+                        -c_j\delta_j M_{s_j}^2/2 .
+\]
+These expectations exist by linear growth, Gaussian tails and $|M_{s_j}|\le1$ by conditional expectation. Sum in expectation, use $|Y_{\rm end}|\ge M_1Y_{\rm end}$ and $\E M_1M_{s_j}=\E M_{s_j}^2=s_j$. Thus
+\[
+ u(0,0)\ge \E[M_1W_1]+\tfrac12\sum_j c_j\delta_j s_j ,
+ \qquad
+ \pa(\gamma)\ge \E[M_1W_1]-\tfrac14\sum_j c_j\delta_j^2.
+\]
+The loss is at most $(\max_j\delta_j)\int_0^1\gamma/4$, tending to zero. This proves \eqref{pair}, even for nonmonotone steps, without a stochastic limit of controls.
+
+\sub{Relation to prior duality.} The v1 preprint of Chen, Guionnet, Ko, Lacroix-A-Chez-Toine and Mourrat \cite[Theorem 1.1 and Definition 4.1]{cg} gives the ground-state supremum. Section 4, especially Lemma 4.3, treats the general filtered-space setting. The argument above proves only the direction needed here. Both proofs here can proceed without using that preprint as a theorem.
+\newpage
+
+\sub{Specialization of the prior formula.} In \cite{cg} the covariance is $N\xi(R)$ with nonnegative mixture coefficients and $\xi$ finite on $\R$. Section 1 gives this model with $\xi(r)=r^2/2$ and field zero. The filtration must be complete, and $W$ adapted with increments independent of the past filtration. For a bounded martingale $M$ on this space the sufficient conditions in their formula (1.4) become
+\[
+ |M_1|\le1,\qquad \int_t^1(\E M_u^2-u)\dd u\ge0\qquad (0\le t\le1).
+\]
+The objective reduces to $\E[M_1W_1]$ since $\xi''=1$. The construction below meets these conditions with every constraint integral zero. It gives the same conclusion by \eqref{pair} and Section 1 alone once the martingale has been constructed.
+
+\sub{Laws in physical coordinates.} Write $t=q(s)$ and $m=X(z)$. Both inverse maps are $C^1$ because $Q,D$ are positive on compact intervals. Define
+\[
+ R(t,m)=G(s,z),\qquad n=-R_m=p/D,\qquad
+ h(t,m)=2\int_m^1R_t(t,y)\dd y=F/Q .
+\]
+Here $R$ is the upper tail of the nonnegative law in the open interval. We have $2\int_0^1mR(t,m)\dd m=t$ and $\int_0^1 h(t,m)\dd m=1$ by differentiation and Fubini. The coordinate change gives
+\begin{equation}\label{rew}
+ \int_0^1\!\int_0^1\sqrt{nh}\dd m\dd t=\mathcal L.
+\end{equation}
+
+The density can vanish while $h$ is positive. For $0<\epsilon<1$ mix $R$ with
+\[
+ R_0(t,m)=t+\tfrac35t(1-t)(\tfrac23-m),\qquad
+ R_\epsilon=(1-\epsilon)R+\epsilon R_0 .
+\]
+The reference has $R_0(0,m)=0$, $R_0(1,m)=1$, $(R_0)_t\ge3/5$, and $-(R_0)_m=3t(1-t)/5$. Since $\int_0^1m(2/3-m)\dd m=0$, it preserves the same second moment. Consequently $R_\epsilon$ is an admissible tail with $n_\epsilon>0$ in the interior, and $\int h_\epsilon\dd m=1$, where $n_\epsilon,h_\epsilon$ are defined as above.
+
+Symmetrize by multiplying the nonnegative variable by an independent fair sign. Denote the resulting law by $\nu_t$. Its interior density away from zero is $n_\epsilon(t,|x|)/2$. The mass at zero is $1-R_\epsilon(t,0)$, and each of $\pm1$ carries $R_\epsilon(t,1)/2$. The law is narrowly continuous by continuity of these weights and densities on the compact domain. Its second moment is $t$.
+
+\sub{Forward equation.} For $0<t<1$ and $0<|x|<1$ set $a(t,x)=h_\epsilon(t,|x|)/n_\epsilon(t,|x|)$ and put $a=0$ elsewhere, including at the three possible atoms. This nonnegative Borel function obeys $\int a(t,x)\dd\nu_t(x)=1$ for every interior $t$. No boundedness of the quotient near the time endpoints is needed.
+\newpage
+
+For a fixed $C^2$ test $f$, set $g(m)=(f(m)+f(-m))/2$. Then $g'(0)=0$. Integrating the Taylor identity
+$g(m)=g(0)+\int_0^m(m-y)g''(y)\dd y$
+and using the tail formula for the positive part yields
+\[
+ \int f\dd\nu_t=g(0)+\int_0^1g''(y)\!\int_y^1 R_\epsilon(t,m)\dd m\dd y.
+\]
+The continuous derivative of $R_\epsilon$ on a compact domain permits differentiation. Hence
+\[
+ \frac{d}{dt}\int f\dd\nu_t=\frac12\int_0^1g''(y)h_\epsilon(t,y)\dd y
+ =\frac12\int f''(x)a(t,x)\dd\nu_t(x).
+\]
+For a compactly supported $C^{1,2}$ space-time test, split the difference quotient into a change of test, which tends to the integral of the time derivative by uniform convergence and narrow continuity, and a change of law with the test frozen. Integrating in time gives the weak forward equation for the operator $a\partial_{xx}/2$ with zero drift.
+
+\sub{Realization.} Trevisan \cite[Definitions 2.1--2.4 and Theorem 2.5]{trev} shows that a narrowly continuous probability solution of this equation with Borel nonnegative diffusion and finite integral of diffusion plus absolute drift is realized by a continuous-path solution of the associated martingale problem. All these conditions hold, with total integral one. Its coordinate process $M$ starts at zero and remains in $[-1,1]$ almost surely by the marginal support at rational times and continuity. Using smooth bounded cutoffs equal to $x$ and $x^2$ on a neighborhood of this interval in the martingale problem shows $M$ is a martingale with
+$\langle M\rangle_t=\int_0^t a(u,M_u)\dd u$.
+Indeed $M^2$ minus that continuous increasing process is a martingale, which characterizes the bracket. Identities extend to the endpoints by continuity, boundedness and integrability of the total compensator.
+
+Enlarge by an independent Brownian motion $B$, taking the usual completed filtration. Independence preserves the martingales and makes their mutual bracket zero by the product martingale property. Write $a_u=a(u,M_u)$ and set
+\[
+ W_t=\int_0^t \mathbf{1}_{a_u>0}a_u^{-1/2}\dd M_u+
+        \int_0^t \mathbf{1}_{a_u=0}\dd B_u ,
+\]
+using zero in the first integrand when $a_u=0$. These processes are predictable by continuity of $M$ and Borel composition. By the stochastic integral bracket rule their squared integrals against the two brackets sum to $t$. Hence $W$ is a continuous martingale starting at zero with bracket $t$, and is Brownian by L\'evy's characterization. The cross-bracket rule and the square-integrable martingale product identity give
+\[
+ \E[M_1W_1]=\E\langle M,W\rangle_1=\int_0^1\E\sqrt{a_u}\dd u
+ =\int_0^1\!\int_0^1\sqrt{n_\epsilon h_\epsilon}\dd m\dd t
+ \ge (1-\epsilon)\mathcal L .
+\]
+The integrals are finite by Cauchy--Schwarz and $\E a_u=1$ almost everywhere. The last inequality uses $n_\epsilon\ge(1-\epsilon)n$ and $h_\epsilon\ge(1-\epsilon)h$. Since $\E M_t^2=t$, apply \eqref{pair} and send $\epsilon\downarrow0$ for each fixed trial. Now take the infimum as in Section 1. \hfill$\square$
+\newpage
+
+\sect{The integer certificate for the lower endpoint}
+\sub{Witness.} Put $C=10^{13}$. Divide the integers in \texttt{net.txt} by $C$. Its first row gives the 362 controls of $X$. The next 362 rows give the $362\times362$ controls of $G$, with time down the rows. Both coordinate intervals have length 360. On a unit cell with index $j=1,\ldots,n$ and controls $v_0,\dots,v_{n+1}$ use the quadratic Bernstein triple
+\[
+ \left(\frac{v_{j-1}+v_j}{2},\ v_j,\ \frac{v_j+v_{j+1}}2\right),
+\]
+replacing the first entry at $j=1$ by $v_0$ and the third at $j=n$ by $v_{n+1}$. Apply both directions for $G$. Adjacent pieces have the same value and first derivative since both derivatives at their join equal $v_{j+1}-v_j$. The endpoint derivatives have a factor two. Nonnegativity of the Bernstein basis and the first-difference derivative rule show that the row and column tests in \texttt{lower.py} imply all the sign and boundary conditions of Lemma~\ref{dual}. The smallest strict coordinate increment is $598/C$. $Q$ is linear on each time cell. Both of its Bernstein controls are checked strictly positive on all 360 cells.
+
+\sub{Polynomial arithmetic.} On $[0,1]$, $B_i^n(x)=\binom ni x^i(1-x)^{n-i}$. The basis sums to one and each member integrates to $1/(n+1)$ by repeated integration by parts. Differentiation takes forward differences times $n$. If coefficients include the binomial factors, multiplication is ordinary convolution. These rules also hold separately in each coordinate.
+
+The following denominators describe the integer coefficients before binomial weighting in \texttt{cells}. Time precedes space in every degree pair.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Quantity & Bidegree & Denominator\\
+\midrule
+$X,\ G$ & $(0,2),\ (2,2)$ & $2C,\ 4C$\\
+$D,\ p,\ G_s$ & $(0,1),\ (2,1),\ (1,2)$ & $C,\ 2C,\ 2C$\\
+$F,\ Q$ & $(1,4),\ (1,0)$ & $12C^2,\ 720C^3$\\
+$Z_0=QFpD$ & $(4,6)$ & $B=17280C^7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, let $(a,b)$ be integer controls for $D$ and $(u,v,w)$ a spatial triple for one time control of $G_s$. The cubic controls of $2G_sD$ have numerators
+\[
+ (3au,\ bu+2av,\ 2bv+aw,\ 3bw)
+\]
+over $3C^2$. Integrate from the right, adding those numerators in reverse order to the previous tail with denominator $12C^2$. This gives the five controls of $F$. For a resulting quintuple $(f_i)_{i=0}^4$, integration of $FD$ adds to the corresponding numerator of $Q$ the integer
+\[
+ \sum_{i=0}^4 f_i\binom4i\left(\frac{10a}{\binom5i}+\frac{10b}{\binom5{i+1}}\right).
+\]
+The full sum of the two integer controls per row equals $1440C^3$, as required by $q(S)-q(0)=1$. This extra test cannot establish positivity by itself. The routine \texttt{rad} multiplies the four polynomials including their binomial factors. Its output represents $Z=B Z_0$.
+\newpage
+
+\sect{Certified integration of square roots}
+The primary checker sums lower bounds for the mean of $\sqrt Z$ on each unit square. For any bidegree $(4,6)$ polynomial with nonnegative Bernstein controls $z_{ij}$, concavity gives the fallback
+\[
+ \int\sqrt Z\ \ge\ \frac{1}{35}\sum_{ij}\sqrt{z_{ij}} .
+\]
+Here and below integrals without limits in this section are over the unit square. The fallback handles zeros. The faster-converging estimate below uses an auxiliary polynomial $A$ of bidegree $(2,3)$. No accuracy hypothesis on $A$ is needed.
+
+\sub{Constructing the approximant.} At the $3\times4$ nodes $(i/2,j/3)$ take the integer square root of $108^2 Z(i/2,j/3)$, rounded down, and double it. The radicands are integers since $108^2=2^4 3^6$. Interpolate these values to get $A$, which approximates $216\sqrt Z$. For example, given four undoubled roots $u,v,w,x$, the binomial-weighted cubic controls of the doubled interpolant are
+\[
+ (2u,\ 18v-9w-5u+2x,\ 18w-9v-5x+2u,\ 2x).
+\]
+For three values $l,m,r$ in time they are $(l,4m-l-r,r)$. Substitution verifies both rules.
+
+\sub{Bounding the residual.} Set $Y=216\sqrt Z$. Split the ordinary Bernstein controls of $Y^2-A^2$ into positive and negative parts, producing polynomials $U\ge0$ and $V\le0$. If $0<d\le Y+A\le e$, then
+\begin{equation}\label{res}
+ \int Y\ \ge\ \int A+\frac{\int U}{e}+\frac{\int V}{d}.
+\end{equation}
+This follows by dividing the residual by $Y+A$ before integrating. Bound each polynomial by its least and greatest controls. Specifically, the code stores ordinary controls of $A$ times 6 as $v$, and those of $Z$ times $W=720$ as \texttt{raw}. It uses
+\[
+ d=\lfloor216\sqrt{\min Z_c}\rfloor+\lfloor\min A_c\rfloor,\quad
+ e=\lfloor216\sqrt{\max Z_c}\rfloor+1+\lceil\max A_c\rceil ,
+\]
+where the extrema are over the respective controls. The fallback applies if either minimum control is nonpositive. Otherwise $d\ge8$ since each positive $Z$ control is at least $1/720$, and $216^2\ge64\cdot720$.
+
+As $W$ is divisible by every $\binom4i\binom6j$, the controls of the residual times $W$ are exact integers. For a common denominator $35W$, the numerator representing $\int A$ is $350\sum v$ because $35W/(12\cdot6)=350$. Add the positive and negative numerator sums divided respectively by $e$ and $d$, rounding each quotient toward minus infinity. Divide by $35W\cdot216$, again rounding down, and take the maximum with zero. This also explains the sign of the negative division in \texttt{bound}.
+
+\sub{Result.} Divide the sum of the 129600 integer cell bounds by $\lfloor\sqrt B\rfloor+1$. The exact fraction in \texttt{logs/primary.txt} exceeds $0.763166594381$. By Lemma~\ref{dual} this proves the required strict lower endpoint. No quadrature approximation to the unknown minimizing order parameter enters this inference.
+\newpage
+
+\sect{The upper trial and a uniform strip estimate}
+For $0\le i\le64$ put $r_i=(64-i)^2/4096$, $t_i=1-r_i^2$. The 64 integers of \texttt{a64.txt}, divided by $10^8$, are $a_i$. Use $\gamma_i=a_i/r_i$ on $[t_i,t_{i+1})$. Direct rational checks give $1/100\le a_i\le 11/10$ and $\gamma_i\le\gamma_{i+1}$ for successive heights. Set
+\[
+ U_i(x)=\frac{u(t_i,r_ix)-\tfrac12\int_{t_i}^1\gamma(t)\dd t}{r_i}.
+\]
+It is even and $1$-Lipschitz. For $x\ge0$,
+\begin{equation}\label{envelope}
+ x\le U_i(x)\le \E|x+Z|\le x+2\phi(x),
+\end{equation}
+where $\phi$ and $\Phi$ denote the standard normal density and distribution. The lower bound follows by continuing the affine terminal function $x$ instead of $|x|$ in the order-preserving recursion. For the upper bound put $w=u-\frac12\int_t^1\gamma$. Then $w_t+w_{xx}/2=\gamma(1-u_x^2)/2\ge0$. Differentiating the convolution of $w(s,\cdot)$ with the Gaussian of variance $s-t$ gives a nonnegative derivative for $s>t$ between joins. This uses integration by parts, justified by Gaussian decay, the linear growth of $w$ and bounded spatial gradient. Pass continuously to the joins and to time one by dominated convergence. The final inequality follows by splitting the normal integral at $-x$.
+
+Write $\rho=r_{i+1}/r_i$, $d_i=\sqrt{1-\rho^2}$ and $a=a_i$. For $i<63$,
+\[
+ I_i(x)=\int_{\R}\frac{\rho}{d_i}\phi\!\left(\frac{\rho y-x}{d_i}\right)
+              e^{a\rho U_{i+1}(y)}\dd y,\qquad
+ U_i(x)=\frac{\log I_i(x)}{a}-\frac{ad_i^2}{2}.
+\]
+At $i=63$, $aU_{63}(x)=\log(e^{ax}\Phi(a+x)+e^{-ax}\Phi(a-x))$ by completing the square. In particular
+\begin{equation}\label{cost}
+ \pa(\gamma)=U_0(0)+\sum_{i=0}^{63}\gamma_i(r_i^4-r_{i+1}^4)/4.
+\end{equation}
+
+\sub{Zero-free continuation.} For any step $j$ the exponential before the log and constant subtraction has form
+$H(x)=\E e^{a_j V(x+d_j Z)}$, with $V(y)=\rho_j U_{j+1}(y/\rho_j)$ or $|y|$ on the last step. It is entire because on compact complex sets the shifted Gaussian and each derivative times the continuation exponential are dominated by a polynomial times a decaying Gaussian. For the law tilted by the integrand at real $x$, let $m=\E_{\rm tilt} Z^2$. Integration by parts gives
+\[
+ m=1+a_jd_j\E_{\rm tilt}[ZV'(x+d_jZ)]\le1+1.1\sqrt m,
+\]
+hence $m<4$. Lipschitz continuity gives absolute continuity on compact intervals and Gaussian tails kill the boundary term. Shifting the Gaussian kernel to $x+i\eta$ gives the ratio
+$H(x+i\eta)/H(x)=e^{\eta^2/(2d_j^2)}\E_{\rm tilt}e^{i\eta Z/d_j}$.
+For $|\eta|\le d_j/2$ the real part of the expectation exceeds $1/2$ by $\cos t\ge1-t^2/2$. Thus the principal logarithm continues $U_j$, with
+$\Re U_j(x+i\eta)\le U_j(x)+1/(8a_j)$. For a slightly wider strip the real part stays positive, by the same uniform second-moment bound.
+\newpage
+
+\sect{From Gaussian integrals to a finite sum}
+Let $g$ denote the integrand of $I_i(x)$, for $i<63$. Set $b=d_{i+1}/2$. On either boundary of the strip $|\Im y|\le b$, the preceding argument gives
+\[
+ |g(y\pm ib)|\le g(y)
+ \exp\left(\frac{\rho^2 d_{i+1}^2}{8d_i^2}
+               +\frac{a_i\rho}{8a_{i+1}}\right)<2g(y)
+ \qquad(y\in\R).
+\]
+Indeed $\rho^2d_{i+1}^2\le d_i^2$ since consecutive differences of the fourth powers of decreasing nonnegative integers decrease. The second ratio is bounded by monotonicity of $\gamma$. The same majorant holds throughout the strip.
+
+\sub{Infinite trapezoidal rule.} For integer $h\ge40$, let $L_h=h^{-1}\sum_{j\in\mathbb Z}g(j/h)$. We claim
+\begin{equation}\label{trap}
+ |L_h-I_i(x)|\le\frac{4I_i(x)}{\exp(2\pi b h)-1}<10^{-11} I_i(x).
+\end{equation}
+To see this, periodize $g$ with period $1/h$ and divide the periodization by $h$. Its Fourier coefficients are $\int g(y)e^{-2\pi i k h y}\dd y$ by absolute convergence. The Gaussian times exponential bound gives uniform convergence on compact real intervals and permits shifting each nonzero coefficient to the boundary with imaginary part $-b\,{\rm sign}(k)$ by Cauchy's theorem. The vertical sides tend to zero. The resulting bound is $2I_i(x)e^{-2\pi |k|h b}$. The Fourier series converges absolutely and represents the periodization by uniqueness for continuous periodic functions. For completeness, uniqueness follows by convolving the difference with the Fej\'er kernels $n^{-1}|\sum_{j=0}^{n-1}e^{2\pi ijx}|^2$ on the unit circle. They have mass one and their mass off any neighborhood of zero tends to zero by the geometric sum, so the convolutions converge uniformly to the difference and are all zero. Evaluate at zero and sum the two geometric tails. Finally $d_j\ge\sqrt{1-(63/64)^4}>0.24$, so $2\pi b h>28.8$ and $(27/10)^{28}>10^{12}$.
+
+\sub{Finite tails.} We evaluate only $0\le x\le9$. Use stored upper nodal values for $|j|\le9h$ and the majorant $|j|/h+10^{-17}$ otherwise, since $2\phi(9)<10^{-17}$ by \eqref{envelope} and $e>2.7$. Retain $|j|\le J=\lfloor21h/\rho\rfloor$. With $v=\rho|j|/h>21$, each omitted summand including the mesh factor is at most
+\[
+ \frac{\rho}{h}\exp\left(-\tfrac12(v-9)^2+1.1(v+10^{-17})\right).
+\]
+For $w\ge12$, $\phi(w/d)/d$ increases on $0<d\le1$ by differentiation, so $\phi(w/d)/d\le\phi(w)=(2\pi)^{-1/2}e^{-w^2/2}\le e^{-w^2/2}$. This also explains the discarded normalization factor. The exponent at 21 is below $-48$ and its derivative is below $-10$ thereafter. The decreasing sum is bounded by its first term plus an integral, giving both tails together at most $2(1/40+1/10)e^{-48}<10^{-18}$.
+
+\sub{Induction.} If $T$ majorizes the retained sum, use $(T+10^{-18})/(1-10^{-11})$ as the input to the log. This is valid by \eqref{trap}. Positive weights and monotonicity propagate the bound through every step. The strip estimate is applied to the true continuation at each step. No analyticity or interpolation of a numerical table is assumed.
+\newpage
+
+\sect{Arithmetic of the upper checker}
+The primary calculation uses $h=41$. Every comparison that can certify a bound uses integer or rational arithmetic. Let $M=2^{120}$ and $S_0=M^2$. For the checked range $|x|<10000$,
+\[
+ (1+x/M)^M\le e^x\le(1-x/M)^{-M}.
+\]
+These follow from $1+y\le e^y$. Round the positive bases down and up, respectively, in units of $1/S_0$ and square 120 times with the same directed rounding. To prove an upper bound $t$ on $\log z$, the code verifies $\operatorname{exp}_{\rm low}(t)\ge z>0$. Decimal arithmetic only suggests $t$. All square roots used for bounds are floored integer square roots after scaling, with an extra unit when an upper bound is needed.
+
+\sub{Normal probabilities.} We bracket $\pi=16\arctan(1/5)-4\arctan(1/239)$. Indeed twice the first angle has tangent $5/12$, four times has tangent $120/119$, and subtracting the second angle gives tangent one in $(0,\pi/2)$. The alternating series follows by integrating the finite geometric series with its signed remainder. For $y\ge0$,
+\[
+ \Phi(y)=\tfrac12+\frac{e^{-y^2/2}}{\sqrt{2\pi}}
+ \sum_{j=0}^{\infty}\frac{y^{2j+1}}{(2j+1)!!}.
+\]
+The series before the exponential has derivative one plus $y$ times itself, proving the formula from its zero initial value. For checked $y\le11$, the ratios after term 240 are at most $121/483<1/2$, so one additional copy of the last term bounds the tail. For negative arguments subtract a lower sum from $1/2$. The directed choices include the sign of the normalization factor. The terminal normal probabilities are strictly positive. For example, at a negative argument the subtracted lower bound is strictly below $1/2$.
+
+\sub{Kernel table.} For $\rho=l/m$ and output $x=k/h$, the kernel exponential at input $j/h$ has cost
+\[
+ c=\frac{(mk-lj)^2}{2h^2(m^2-l^2)} .
+\]
+Set $y=\lfloor2^{42}c\rfloor$. The code verifies the worst index is below $2^{56}$ and splits $y$ into four base-$2^{14}$ digits $y_i$. Then
+\[
+ e^{-c}\le\prod_{i=0}^3 e^{-y_i 2^{14i-42}}.
+\]
+Each digit table starts at one, repeatedly multiplies by a checked upper bound on the single-step exponential and rounds upward at scale $S_0$. Entries are then rounded up at scale $2^{95}$. The dot product uses the four entries, the exponential of the continuation rounded up at scale $10^{30}$, and the Gaussian normalization with a lower square root in the denominator. The recurrence also rounds $U_i$ up at scale $10^{30}$. Equation~\eqref{cost} is evaluated exactly.
+
+\sub{Result.} The upper rational printed by \texttt{run.py} is at most $0.763166733674$. This is below $0.76316674$. Together with Section 5 it proves Theorem~\ref{thm}. The actual outputs in the archive give the exact fractions needed to check the strict comparisons.
+\newpage
+
+\sect{Independent replay and scope}
+\sub{Second lower computation.} The audit reconstructs each quadratic as $b+(4v-2b)t+(b-4v+c)t^2$, where $b,c$ are the doubled endpoint controls and $v$ is the undoubled central control. It integrates in powers using $\int_0^1 x^j\dd x=1/(j+1)$. The scales of $p,D,F,Q$ are $4C,2C,48C^2,5760C^3$. For example, it integrates $G_sD$ from the right with multiplier 12, then $FD$ with 60. The factor two in $F$ is in the choice of denominator. It checks the total clock advance and each endpoint derivative independently.
+
+For this paragraph let $Z$ be the radicand times the product of those four denominators. Conversion from powers to binomial-weighted degree $n$ controls multiplies by the matrix with entry $\binom{n-i}{j-i}$ in row $j$, column $i\le j$, zero elsewhere. This is the identity $x^i=x^i(x+1-x)^{n-i}$. The audit fits a polynomial $A$ of bidegree $(4,6)$ to the square roots on the $5\times7$ equispaced grid. The evaluation matrix has entries $i^k(n-i)^{n-k}$, so scaled samples are $4^4 6^6 Z$ before the integer square root. If the two inverse matrices have denominators $d_1,d_2$, the integer interpolant targets $Y=d_1d_2\sqrt Z/(4^2 6^3)$. For positive minimum control $m_A$, the alternative estimate is
+\[
+ \int Y\ \ge\ \int A-\frac{1}{117m_A}
+ \sum_{i=0}^8\sum_{j=0}^{12}\max(0,[A^2-Y^2]_{ij}).
+\]
+Here brackets denote ordinary Bernstein controls of bidegree $(8,12)$. Divide $A^2-Y^2$ by $A+Y\ge m_A$ wherever positive and use the nonnegative basis. Otherwise use the concavity fallback of Section 5. Squaring uses a stride of 13, strictly exceeding the largest resulting spatial degree 12, so no coefficients collide across time degrees.
+
+\sub{Second upper computation.} The audit uses $h=40$, Arb real balls at 160 bits, and $\Phi(x)=\operatorname{erfc}(-x/\sqrt2)/2$. It walks outward from the two lattice points bracketing the center. For distance numerator $c\ge0$, step $l$, and denominator $B'=2h^2(m^2-l^2)$, the weight is $\exp(-c^2/B')$, the next ratio is $\exp(-(2cl+l^2)/B')$, and each ratio is multiplied by $\exp(-2l^2/B')$ thereafter. Positive products rounded up at scale $10^{36}$ preserve the bound. Exponential inputs to the sum and node outputs use $10^{28}$. This replay shares the analytic tail and strip estimates.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Replay & Lower, down & Upper, up & Wall time & Peak RSS\\
+\midrule
+Python integers & 0.763166594381 & 0.763166733674 & 255.50 s & 35300 KiB\\
+FLINT and Arb & 0.763166601249 & 0.763166733665 & 83.43 s & 29676 KiB\\
+\bottomrule
+\end{tabular}
+\end{center}
+Elapsed times are for individual runs, with other jobs active, on a Xeon Platinum 8370C, Linux x86-64, Python 3.12.16. Timings are descriptive. Neither hardware nor elapsed time enters the mathematical comparisons.
+\newpage
+
+\sect{Analytic controls for the complete computations}
+The test suite includes cases with known answers independent of the two main witnesses. They exercise the same evaluator functions. The production wrappers still require all 64 upper heights and the original rational thresholds.
+
+\sub{Lower path.} Use the reference $R_0$ of Section 3 on $t=s/N$ and $m=z/J$. The interior spatial controls are $(2j-1)/(2J)$. At time control $i$, represent $t$ by $b_i=(2i-1)/(2N)$ and $t^2$ by $i(i-1)/N^2$, with exact endpoint values. Substitution in the quadratic rule of Section 4 gives these polynomials exactly on every cell. Apply the formulas linearly to $R_0$. With $c=3/5$ one obtains
+\[
+ n_0=ct(1-t),\qquad h_0=2(1-m)\big[1+c(1-2t)(1/6-m/2)\big].
+\]
+The perturbation in brackets is at most $1/5$ in absolute difference from one. After factoring out $\pi\sqrt{2c}/12$, the integral in \eqref{rew} is the average of the square root of that bracket with weights proportional to $\sqrt{t(1-t)}$ and $\sqrt{1-m}$. Indeed these weights integrate to $\pi/8$ and $2/3$. For the first use $x=1-2t$ and the area of a semicircle. Its normalized moments of $x$ vanish for odd powers and for powers $2k$ equal $\binom{2k}{k}/(4^k(k+1))$ by integration by parts, with ratio $(2k-1)/(2k+2)$ from the preceding even moment. With $w=1-m$ the spatial factor is $w/2-1/3$ and the normalized moment of $w^i$ is $3/(2i+3)$. Thus the binomial series through order 24 uses rational moments. The absolute omitted normalized tail is at most $5^{-25}/(1-1/5)$ since the absolute coefficients are at most one by their recurrence.
+
+The resulting reference lies between $0.286727816847$ and $0.286727816848$. Both evaluations increase on refinement and remain below the independent lower edge. The tests enforce the gaps below against the upper edge of the internal reference. Estimates in the table are rounded down.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Grid & Primary & Audit & Maximum allowed gap\\
+\midrule
+$16\times16$   & 0.285321772156 & 0.285329977838 & 0.001410\\
+$40\times40$   & 0.286368499981 & 0.286370524421 & 0.000360\\
+$100\times100$ & 0.286636559274 & 0.286637056067 & 0.000092\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Constant upper trial.} For eight steps with $r_i=(8-i)^2/64$, height $4/5$ throughout collapses by Gaussian convolution to $1/5+(5/4)\log(2\Phi(4/5))$. A separate reference uses a complementary probability for the lower bound and negates an upper log of the reciprocal. Its bracket width is below $10^{-24}$. The check requires each upper certificate to be above that bracket and less than $10^{-10}$ above its lower endpoint.
+\newpage
+
+\sub{A two-height trial checked by a finite polynomial rule.} With the same eight steps use first height $c=2/5$, then $b=2c$ on seven steps. Set $r=49/64$, $t=1-r^2$, $d=\sqrt t$, and $A(x)=e^{bx}\Phi(br+x/r)+e^{-bx}\Phi(br-x/r)$. Completion of the square gives $\E e^{b|x+rZ|}=e^{b^2r^2/2}A(x)$. Collapsing the final seven steps therefore gives the value
+\[
+ c r^2+\frac1c\log \E\sqrt{A(d Z)}-\frac{ct^2+b(1-t^2)}4.
+\]
+For a real nonnegative argument $A$ is nondecreasing by convexity and evenness of the folded exponential expectation. To bound it at $d z$ for $z\ge0$, first move $d$ to the appropriate endpoint, then bound each summand there by directed arithmetic. This avoids assuming separate monotonicity of the summands.
+
+\sub{Analytic error.} Put $g(z)=\phi(z)\sqrt{A(dz)}$. On $|\Im z|\le1/2$, the shift in the folded expectation is at most $d/2<r/2$. Apply the tilted-moment calculation of Section 6 with $a_j=b$, $d_j=r$ and $V(y)=|y|$. The shifted expectation has positive real part, and its modulus is at most $e^{1/8}$ times the unshifted one. The principal square root is analytic in a neighborhood of each closed radius-$1/2$ disk centered on the real axis. For $s=\Re z$ use $A(ds)\le2e^{b|s|}$ to get
+\[
+ |g(z)|\le \sqrt2\exp(1/8+1/16-s^2/2+c|s|)
+ \le\sqrt2\exp(3/16+c^2/2)<4.
+\]
+On each of 100 equal panels of $[0,10]$ the Taylor remainder after degree 20 about its center is thus at most $4q^{21}/(1-q)$ with $q=1/10$, by Cauchy's coefficient bound on that disk and the geometric sum.
+
+On the unit interval integrate the Lagrange cardinal polynomials on $j/20$, $0\le j\le20$, to get rational weights $w_j$. The code checks every moment through degree 20. The polynomial part cancels, so the error after scaling and doubling by symmetry is at most
+\[
+ 20\left(1+\sum_j|w_j|\right)4q^{21}/(1-q).
+\]
+The two omitted tails together are at most $4e^{c^2/2}\Phi(c-10)$ by $\sqrt{A(dz)}\le2e^{c|z|}$. Every weighted interval is ordered after multiplication to handle negative weights. Directed logarithms enclose the trial in
+\[
+ [\,0.76786339478252258,\ 0.76786339478252277\,].
+\]
+Both eight-step outputs exceed the internal upper edge and lie within $10^{-10}$ of the internal lower edge. The reference checks the finite recursion using a different integration rule. It shares the elementary bounds and one strip argument. Neither reference trial enters the main certificate.
+\newpage
+
+\sect{Prior work and arithmetic checks}
+\sub{Interpretation.} Guerra \cite{guerra} gave the upper variational method, and Auffinger--Chen \cite{ac} the zero-temperature identity. Koukiou \cite{kou} reports an earlier bound near $-0.7833$ in the minimum convention. Schmidt and Oppermann \cite{so} obtained a much more precise numerical prediction by high-order extrapolation. They explicitly discuss the uncertainty of the fit. Here both rational endpoints are justified without any extrapolation.
+
+Mourrat \cite[Theorem 3 and the preceding discussion]{mourrat} gave lower bounds for the free energy and identified their potential for numerical certification. The ground-state martingale formulation for SK is anticipated in \cite{icm} and stated for mixed spins in \cite[Theorem 1.1]{cg}. The relation of martingale transport and forward equations is prior work \cite{ht}. Section 3 gives an explicit realization argument for this particular deterministic certificate, including zero-density regions and atoms. We claim no priority for the principle of duality. The contribution assessed here is the explicit interval and its replayable witnesses. Searches found no earlier certification meeting \cite{target}. Indexing and terminology gaps remain possible.
+
+\sub{From the numerical results to Lean.} The Python replay records the 360 integer row totals, the scaled final upper node, the 64 input integers and both fractions. It generates \texttt{Result.lean} and a separate equality test in \texttt{Entry.lean}. An exact comparison of the whole generated files is a reproducibility check. With the optional Lean run, fresh files are compiled and the kernel checks equality of the active definitions with the computed fractions. The source of a declaration is never found by a pattern search.
+
+Lean reads the upper integer file as a string, checks its canonical decimal encoding and verifies the bounds and monotonicity tests on the list. For index $k=64-i$ write $v_k=10^8 a_i$, $D_0=\operatorname{lcm}(1,\ldots,64)^2$. Substituting $r_i=k^2/4096$ into \eqref{cost} gives the correction
+\[
+  \frac{\sum_{k=1}^{64}v_k(k^8-(k-1)^8)(D_0/k^2)}
+       {4\cdot10^8\cdot4096^3 D_0}.
+\]
+It suffices that $D_0>0$ and all divisions are exact. Lean checks the divisibility, sum and final rational arithmetic. On the lower side Lean sums the row integers, proves the denominator brackets $\sqrt B$, and combines rowwise inequalities with the common normalization.
+\newpage
+
+\sect{Formal scope and attribution}
+\sub{A conditional theorem.} The main Lean statement is \texttt{SK.checked\_sandwich}. For the application, $P$ denotes the functional on admissible finite steps. The domain of integration is the certificate rectangle with area measure. Use $p_{\rm Lean}=Qp$, $f_{\rm Lean}=FD$, $k_{\rm Lean}=K/\lambda$, with $k_{\rm Lean}$ arbitrarily positive at the terminal endpoint. Set $b=\int t\gamma(t)\dd t/2$ and let $A(s)$ be the sum of the accumulated clipped penalty and the integrated curvature terms after discarding the atomic curvature. In formulas this gives
+\[
+ A(s)=\frac{\lambda^2}{2}\int_0^{q(s)}t\gamma(t)\dd t+
+ \frac12\int_0^s\!\!\int_0^L
+       \left(QpK+\frac{\lambda^2FD}{K}\right)\dd z\dd v,
+\]
+where the inner quantities are evaluated at time $v$ and $K=K(q(v),\lambda X(z))$. Equation \eqref{bal} gives the local sign for $J+A$. Nonnegativity and the bound on the truncated integral give finiteness at $S$ by monotone convergence. With $J(S)=0$, the resulting sum extends continuously to both endpoints.
+
+Given the local product rule, domination, the indicated sign after substitution, and endpoint and continuity data, Lean proves the two-atom integration identity and flux formula, derives the moving-test derivative, and glues the inequalities across a finite set of exceptional times. It applies the integrated arithmetic--geometric mean inequality, removes the clipping parameter for each fixed trial and proves the strict infimum bounds. The rowwise inequalities and the upper node estimate enter as explicit assumptions. The derivation uses the computed data and the local calculus lemmas through an intermediate infimum theorem. See \texttt{research/FORMAL.md} for the dependency map.
+
+\sub{What remains outside Lean.} The SK limit and variational formula, the actual PDE regularity and substitutions, the stochastic proof, the cell bounds from the lower file, the complex Gaussian estimates and the evaluation of the upper recurrence remain handwritten or externally computed. The Python generator and the Lean file-reading mechanism are outside the kernel. A proof of the complete theorem from the two input files has not been formalized. The two arithmetic implementations still share the input conventions and analytic estimates.
+
+\sub{Attribution.} Singularitree prepared this preprint with OpenAI ChatGPT, which carried out the derivations, literature search, drafting, programming and internal checks. Two AI reviews informed earlier revisions. The work has received no independent human peer review. The accompanying repository documents the exact scope of the verification.
+\newpage
+
+\begin{thebibliography}{99}\small
+\bibitem{ac} A. Auffinger and W.-K. Chen. \emph{Parisi formula for the ground state energy in the mixed $p$-spin model}. \href{https://arxiv.org/abs/1606.05335}{arXiv:1606.05335}, 2016.
+\bibitem{guerra} F. Guerra. \emph{Broken replica symmetry bounds in the mean field spin glass model}. \href{https://arxiv.org/abs/cond-mat/0205123}{arXiv:cond-mat/0205123}, 2002.
+\bibitem{so} M. J. Schmidt and R. Oppermann. \emph{New technique for replica symmetry breaking with application to the SK-model at and near $T=0$}. \href{https://arxiv.org/abs/0801.1756}{arXiv:0801.1756}, 2008, p.~4.
+\bibitem{mourrat} J.-C. Mourrat. \emph{Un-inverting the Parisi formula}. \href{https://arxiv.org/abs/2308.10715}{arXiv:2308.10715}, 2023.
+\bibitem{kou} F. Koukiou. \emph{The ground state energy of the mean field spin glass model}. \href{https://arxiv.org/abs/0806.1380}{arXiv:0806.1380}, v2, 2010.
+\bibitem{icm} J.-C. Mourrat. \emph{Spin glasses and the Parisi formula}. \href{https://arxiv.org/abs/2510.01054}{arXiv:2510.01054}, 2025.
+\bibitem{cg} H.-B. Chen, A. Guionnet, J. Ko, B. Lacroix-A-Chez-Toine and J.-C. Mourrat. \emph{One-sided large deviations for the ground-state energy of spin glasses}. \href{https://arxiv.org/abs/2603.06368v1}{arXiv:2603.06368v1}, v1 preprint, 6 March 2026. See Theorem 1.1, Definition 4.1 and Lemma 4.3.
+\bibitem{trev} D. Trevisan. \emph{Well-posedness of multidimensional diffusion processes with weakly differentiable coefficients}. \href{https://arxiv.org/abs/1507.01357}{arXiv:1507.01357}, Theorem 2.5.
+\bibitem{ht} M. Huesmann and D. Trevisan. \emph{A Benamou--Brenier formulation of martingale optimal transport}. \href{https://arxiv.org/abs/1707.01493}{arXiv:1707.01493}.
+\bibitem{target} Left to Solve. \href{https://lefttosolve.com/physics/p/sherrington-kirkpatrick-ground-state-energy}{\emph{Certified ground-state energy of the Sherrington--Kirkpatrick spin glass (the Parisi constant)}}. Problem statement and verification contract, checked 17 December 2026.
+\end{thebibliography}
+\end{document}

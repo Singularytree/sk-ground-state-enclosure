@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="305" viewBox="0 0 1060 305" role="img" aria-labelledby="title desc">
+<title id="title">Width comparison and location of an earlier prediction</title>
+<desc id="desc">The enclosure width is 0.00000015 against a target of 0.000001. The lower plot enlarges the interval from 0.76316659 to 0.76316674. The earlier extrapolation is near its right end.</desc>
+<rect width="1060" height="305" rx="14" fill="#f3f7f5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#123642">
+<text x="54" y="46" font-size="21" font-weight="bold">Width of the enclosure</text>
+<text x="1006" y="46" font-size="18" text-anchor="end">Requested maximum  0.00000100</text>
+<rect x="54" y="65" width="952" height="16" rx="3" fill="#cededb"/>
+<rect x="54" y="65" width="142.8" height="16" rx="3" fill="#006957"/>
+<text x="54" y="112" font-size="19" font-weight="bold" fill="#006957">0.00000015</text>
+<text x="218" y="112" font-size="18">15% of the requested width</text>
+<path d="M54 142 H1006" stroke="#cfddda"/>
+<text x="54" y="184" font-size="21" font-weight="bold">Enlarged interval</text>
+<text x="898" y="184" font-size="18" text-anchor="end" fill="#8a3c18">2008 extrapolation  ≈ 0.7631667266</text>
+<path d="M54 227 H1006" stroke="#006957" stroke-width="5"/>
+<g stroke="#006957" stroke-width="4" fill="#f3f7f5"><circle cx="54" cy="227" r="8"/><circle cx="1006" cy="227" r="8"/></g>
+<path d="M920.7423516266666666666666667 173 V227" stroke="#b65527" stroke-width="2.5"/>
+<circle cx="920.7423516266666666666666667" cy="227" r="7" fill="#b65527" stroke="white" stroke-width="2"/>
+<g font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#006957"><text x="54" y="271">0.76316659</text><text x="1006" y="271" text-anchor="end">0.76316674</text></g>
+</g>
+</svg>

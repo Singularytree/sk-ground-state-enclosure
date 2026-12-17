@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this research software and identify the accompanying preprint and version you used."
+type: software
+authors:
+  - name: "Singularitree"
+title: "A two-sided enclosure of the Sherrington-Kirkpatrick ground-state energy"
+version: "1.0.0"
+repository-code: "https://github.com/Singularytree/sk-ground-state-enclosure"
+keywords:
+  - spin glasses
+  - Sherrington-Kirkpatrick model
+  - Parisi constant
+  - rigorous numerics
+  - Lean 4
